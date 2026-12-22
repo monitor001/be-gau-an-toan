@@ -1,4 +1,4 @@
-// Đọc tiếng Việt: ưu tiên file Piper local (AUDIO_CLIPS), rồi Web Speech vi-VN.
+// Đọc tiếng Việt: ưu tiên file VieNeu-TTS local (AUDIO_CLIPS), rồi Web Speech vi-VN.
 // Không gọi API TTS mạng. Không thu âm người chơi.
 
 import { AUDIO_CLIPS } from './audio-clips.mjs';

@@ -1,4 +1,4 @@
-// Manifest Piper VI — tạo bởi scripts/rebuild-audio-clips.mjs / tts_generate.py.
+// Manifest VieNeu-TTS VI (24 kHz) — tạo bởi scripts/convert-to-vieneu-rust.py.
 // key tình huống: <id> · đáp án: <id>__ans-<choice> · khuyến nghị: <id>__fb-<choice>
 export const AUDIO_CLIPS = {
   'complete': 'assets/audio/complete.mp3',

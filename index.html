@@ -2,11 +2,12 @@
 <html lang="vi">
 <head>
   <script id="sieu-app-audio-rate-sync">(function(){var K='sieu-app-audio-rate',S='sieu-app-hoc-tap-settings-v1';function getRate(){try{var r=Number(localStorage.getItem(K));if(r>=0.5&&r<=1.8)return r;var o=JSON.parse(localStorage.getItem(S)||'null');var r2=Number(o&&o.audioRate);if(r2>=0.5&&r2<=1.8)return r2;}catch(e){}return 1;}var cur=getRate();window.__sieuAppAudioRate=cur;function skipUrl(u){return /instruments\/|\/beat\/|\/sfx\/|lullaby|music-box/i.test(String(u||''));}var OP=window.HTMLMediaElement&&HTMLMediaElement.prototype.play;if(OP){HTMLMediaElement.prototype.play=function(){try{var src=this.currentSrc||this.src||'';if(!skipUrl(src)){var r=getRate();if('preservesPitch'in this)this.preservesPitch=true;this.defaultPlaybackRate=r;this.playbackRate=r;}}catch(e){}return OP.apply(this,arguments);};}if(window.SpeechSynthesis&&SpeechSynthesis.prototype.speak){var OS=SpeechSynthesis.prototype.speak;SpeechSynthesis.prototype.speak=function(u){try{if(u&&typeof u==='object'){u.rate=getRate();}}catch(e){}return OS.apply(this,arguments);};}window.addEventListener('message',function(ev){if(ev&&ev.data&&ev.data.type==='sieu-app-audio-rate'){var r=Number(ev.data.rate);if(r>=0.5&&r<=1.8){cur=r;window.__sieuAppAudioRate=r;try{localStorage.setItem(K,String(r));}catch(e){}}}});window.addEventListener('storage',function(ev){if(!ev||ev.key===K||ev.key===S){cur=getRate();window.__sieuAppAudioRate=cur;}});})();</script>
+  <script id="sieu-app-embedded-flag">(function(){try{if(window.self!==window.top)document.documentElement.classList.add('is-embedded');}catch(e){document.documentElement.classList.add('is-embedded');}})();</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#fff8e9" />
   <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=3" />
   <title>Bé Gấu An Toàn — Giáo dục an toàn</title>
 </head>
 <body>
@@ -34,17 +35,20 @@
           <li><strong id="coverFactsLessons">100</strong><span>bài học</span></li>
           <li><strong id="coverFactsSituations">500</strong><span>tình huống</span></li>
         </ul>
-        <div class="cover-howto">
-          <strong>Cách học (3 bước)</strong>
+        <button id="startCourseButton" class="button button-primary" type="button">Bắt đầu học <span aria-hidden="true">→</span></button>
+        <details class="cover-howto">
+          <summary><strong>Cách học (3 bước)</strong></summary>
           <ol>
             <li><strong>Chọn module</strong> — nước, điện, cháy–bếp, dạo phố…</li>
             <li><strong>Chọn bài</strong> — mỗi bài 5 tình huống.</li>
             <li><strong>Chọn đáp án</strong> — chạm để nghe → bấm “Chọn đáp án” → nghe đúng/sai rồi khuyến nghị → nếu đúng bấm “Tình huống kế tiếp”.</li>
           </ol>
-        </div>
-        <p class="cover-safety"><span aria-hidden="true">🔊</span> Giọng đọc ưu tiên file tiếng Việt (Piper). Nếu chưa có file, dùng giọng <strong>vi-VN</strong> của trình duyệt.</p>
-        <p class="cover-safety"><span aria-hidden="true">⚠️</span> Prototype bổ trợ — <strong>chưa</strong> được chuyên gia/giáo viên duyệt; không thay giám sát thật; không thu dữ liệu cá nhân.</p>
-        <button id="startCourseButton" class="button button-primary" type="button">Bắt đầu học <span aria-hidden="true">→</span></button>
+        </details>
+        <details class="cover-info">
+          <summary>Thông tin cho phụ huynh</summary>
+          <p class="cover-safety"><span aria-hidden="true">🔊</span> Giọng đọc ưu tiên file tiếng Việt (Piper). Nếu chưa có file, dùng giọng <strong>vi-VN</strong> của trình duyệt.</p>
+          <p class="cover-safety"><span aria-hidden="true">⚠️</span> Prototype bổ trợ — <strong>chưa</strong> được chuyên gia/giáo viên duyệt; không thay giám sát thật; không thu dữ liệu cá nhân.</p>
+        </details>
       </div>
       <div class="welcome-illustration" aria-hidden="true">
         <div class="sun"></div><div class="cloud cloud-one"></div><div class="cloud cloud-two"></div>
@@ -130,6 +134,7 @@
             Tình huống kế tiếp <span aria-hidden="true">→</span>
           </button>
         </div>
+        <p class="scene-swipe-hint">👈 Vuốt ngang để lùi / tiến tình huống 👉</p>
       </div>
       <p class="gentle-reminder"><span aria-hidden="true">🌼</span> Đây là trò chơi — ngoài đời hãy nghe người lớn hướng dẫn. Không thu tên hay dữ liệu cá nhân.</p>
     </section>
@@ -149,10 +154,11 @@
         <button id="returnHubButton" class="button button-primary" type="button">Về danh sách bài <span aria-hidden="true">→</span></button>
         <button id="restartButton" class="button button-quiet" type="button">Học lại bài này <span aria-hidden="true">↻</span></button>
       </div>
+      <p class="finish-swipe-hint">👈 Vuốt ngang để chuyển bài 👉</p>
       <p class="adult-note" id="finishSafetyNote">Ngoài đời, luôn cùng người lớn.</p>
     </section>
   </main>
   <footer class="footer-note"><span>🐻</span> Bé Gấu An Toàn · thử nghiệm · chưa phê duyệt chuyên gia<span class="footer-divider">·</span>không thu dữ liệu</footer>
-  <script type="module" src="./src/ui.mjs?v=mam-non-track-1"></script>
+  <script type="module" src="./src/ui.mjs?v=space-3"></script>
 </body>
 </html>

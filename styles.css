@@ -58,3 +58,160 @@
 .track-btn{border:2px solid #e2d3c0;background:#fffaf0;color:#6a5b4e;border-radius:14px;padding:8px 14px;font-weight:800;font-size:13px;cursor:pointer}
 .track-btn.is-active,.track-btn[aria-pressed='true']{border-color:#f29455;background:#ffe8cc;color:#a45c28}
 .parent-note-block{margin-top:12px;background:#f3f7f1}
+
+[hidden]{display:none!important}
+.scene-card,.finish-panel{touch-action:pan-y}
+.scene-swipe-hint,.finish-swipe-hint{margin:10px 0 0;text-align:center;font-size:12px;font-weight:700;color:#8c7f71}
+/* ============================================================
+   Space optimization - Be Gau An Toan (2026-12)
+   Compact cover/chrome, earlier CTA, larger scene art + choices.
+   Swipe features (scene-card/finish-panel, hints) are untouched.
+   ============================================================ */
+button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.scene-question .hazard-label{font-size:11px;padding:3px 8px;margin:0 0 4px}
+.cover-howto summary,.cover-info summary{cursor:pointer;font-weight:900;list-style-position:inside}
+.cover-howto ol{margin:8px 0 0;padding-left:20px}
+.cover-howto li{line-height:1.45}
+.cover-info{margin:14px 0 0;color:#62584d;font-size:12px;line-height:1.45}
+.cover-info summary{color:#4f463d;font-size:13px}
+.cover-info .cover-safety{margin:8px 0 0;font-size:12px}
+#startCourseButton{margin:2px 0 4px}
+
+/* Embedded inside Sieu App iframe: drop repeated app identity, keep functional buttons */
+html.is-embedded .brand,
+html.is-embedded .safety-badge,
+html.is-embedded .footer-note,
+html.is-embedded .welcome-copy>.eyebrow{display:none!important}
+html.is-embedded .topbar{height:44px;min-height:44px;justify-content:flex-end;padding:0}
+html.is-embedded .app-shell{padding-top:6px}
+html.is-embedded .welcome-panel{padding:14px 0 18px}
+
+@media (max-width:760px){
+  .app-shell{padding:8px 12px 8px}
+  .topbar{height:auto;min-height:44px;gap:8px}
+  .footer-note{display:none}
+  .welcome-panel{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:8px 0 12px}
+  .welcome-copy{padding:0 2px}
+  .welcome-copy>.eyebrow{font-size:9px;margin-bottom:4px}
+  .welcome-copy h1{font-size:34px;line-height:1.04;margin-bottom:8px}
+  .welcome-text{font-size:14px;line-height:1.45;margin:0 0 10px;max-width:none}
+  .cover-facts{gap:6px;margin:0 0 10px}
+  .cover-facts li{padding:6px 8px;border-radius:11px;gap:4px;justify-content:center}
+  .cover-facts strong{font-size:18px}
+  .cover-facts span{font-size:10px}
+  #startCourseButton{width:100%;min-height:52px;font-size:17px}
+  .welcome-illustration{display:none}
+  .cover-howto,.cover-info{margin-top:6px;padding:9px 12px;border-radius:13px;font-size:12px}
+  .cover-howto summary,.cover-info summary{font-size:13px}
+  .cover-howto li{font-size:12px}
+  .cover-info{margin-top:8px;padding:9px 12px}
+  .cover-info .cover-safety{font-size:11px}
+
+  .hub-panel{padding:6px 0 10px}
+  .hub-heading{align-items:center;gap:10px}
+  .hub-heading h1{font-size:26px;line-height:1.08;margin-bottom:4px}
+  .eyebrow{font-size:9px;margin-bottom:4px;letter-spacing:.12em}
+  .hub-intro{display:none}
+  .series-score{min-width:0;padding:6px 10px;border-radius:12px;gap:1px}
+  .series-score strong{font-size:18px}
+  .series-score span{font-size:9px}
+  .series-progress-track{height:6px;margin:8px 0 10px}
+  .back-button{margin:0 0 8px;min-height:44px;padding:8px 14px;font-size:13px}
+  .track-switch{gap:6px;margin-top:8px}
+  .track-btn{min-height:44px;padding:8px 12px;font-size:13px;flex:1 1 auto}
+
+  .grade-grid,.lesson-grid{grid-template-columns:1fr;gap:8px}
+  .grade-card,.lesson-card{min-height:0;border-radius:16px;box-shadow:0 4px 14px rgba(129,103,62,.07)}
+  .grade-card:last-child,.lesson-card:last-child{grid-column:auto;justify-self:stretch;width:auto}
+  .grade-card-button{min-height:0;padding:10px 12px;display:grid;grid-template-columns:44px minmax(0,1fr) auto;grid-template-areas:"icon label label" "icon title title" "icon meta action";gap:2px 10px;align-items:center;height:auto}
+  .grade-card-button .grade-icon{grid-area:icon;width:44px;height:44px;font-size:22px;border-radius:13px;margin:0}
+  .grade-label{grid-area:label}
+  .grade-title{grid-area:title;font-size:19px;line-height:1.15}
+  .grade-overview{display:none}
+  .grade-meta{grid-area:meta;margin:0;font-size:11px}
+  .grade-card-action{grid-area:action;font-size:12px;white-space:nowrap}
+  .lesson-card-button{min-height:0;padding:10px 12px;gap:4px}
+  .lesson-number{font-size:9px}
+  .lesson-status{font-size:9px;padding:3px 7px}
+  .lesson-title{font-size:17px;line-height:1.2}
+  .lesson-card-objective{font-size:12px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .lesson-card-action{font-size:12px;padding-top:2px}
+
+  .game-panel{padding:4px 0 4px}
+  .journey-bar{margin:0 0 4px;gap:6px;align-items:center}
+  .journey-label{display:none}
+  .journey-progress{width:100%;justify-content:flex-end;gap:6px}
+  .journey-progress #sceneProgress{margin-right:auto;font-size:13px}
+  .stars{font-size:15px;letter-spacing:0}
+  .exit-button{min-height:44px;min-width:44px;padding:8px 10px;font-size:11px;white-space:nowrap}
+  .progress-track{height:6px;margin-bottom:8px}
+  .scene-heading{margin:0 2px 6px;align-items:center;gap:8px}
+  .scene-heading h1{font-size:22px;line-height:1.12}
+  .scene-heading .eyebrow{font-size:9px;margin-bottom:2px}
+  .together-pill{display:none}
+  .scene-card{padding:8px;border-radius:16px}
+  .scene-art-wrap{border-radius:12px}
+  .scene-art-image{aspect-ratio:4/3;border-radius:12px}
+  .scene-art-wrap canvas{aspect-ratio:4/3}
+  .scene-stamp{top:6px;left:6px;font-size:8px;padding:4px 6px}
+  .scene-question{margin:8px 2px 6px;gap:8px}
+  .scene-question .hazard-label{font-size:10px;padding:2px 7px;margin-bottom:3px}
+  .question-mark{width:26px;height:26px;font-size:15px;border-radius:9px}
+  .scene-question p{font-size:16px;line-height:1.25}
+  .speak-button-lg{min-width:44px;width:44px;min-height:44px;padding:0;flex:0 0 44px}
+  .speak-button-lg .speak-button-label{display:none}
+  .lesson-objective{margin:0 2px 6px;padding:6px 8px;font-size:11px;line-height:1.35;border-radius:0 8px 8px 0}
+  .choice-grid{gap:6px}
+  .choice-button{min-height:60px;padding:8px 9px;border-radius:12px;gap:8px}
+  .choice-icon{width:36px;height:36px;font-size:20px;border-radius:11px}
+  .choice-text{font-size:15px;line-height:1.3}
+  .feedback{min-height:0;margin-top:6px;font-size:12px;padding:7px 9px;border-radius:10px}
+  #sceneActions{margin-top:6px;gap:6px;flex-wrap:nowrap}
+  #confirmChoiceButton:not([hidden]),#nextSceneButton:not([hidden]){min-width:0;flex:1 1 auto;min-height:48px;font-size:15px}
+  .verdict{padding:7px 10px;font-size:15px}
+  .scene-swipe-hint{margin:6px 0 0;font-size:10px}
+  .gentle-reminder{font-size:10px;margin:6px 2px 0;line-height:1.35}
+
+  .finish-panel{padding:10px 4px 18px;justify-content:flex-start}
+  .finish-art{font-size:34px;margin-bottom:2px;gap:10px}
+  .finish-panel h1{font-size:30px}
+  .finish-copy{font-size:13px;line-height:1.45;margin:0 auto 6px}
+  .finish-stars{font-size:26px;margin:4px 0 8px}
+  .class-reflection{margin:8px 0;padding:8px 10px;gap:8px;font-size:12px;border-radius:12px;text-align:left}
+  .class-reflection p{margin:2px 0 0;line-height:1.4}
+  .finish-actions{gap:6px;width:100%}
+  .finish-actions .button{flex:1 1 160px;min-height:48px;font-size:14px}
+  .adult-note{font-size:11px;margin-top:8px}
+  .finish-swipe-hint{font-size:10px}
+}
+
+@media (max-width:560px){
+  .topbar .safety-badge{display:none}
+  .sound-toggle{width:44px;min-width:44px;padding:0;justify-content:center}
+  .sound-toggle .sound-label{display:none}
+  .hub-heading{flex-direction:column;align-items:stretch;gap:6px}
+  .series-score{flex-direction:row;align-items:baseline;justify-content:center;gap:6px;align-self:flex-start;padding:4px 10px}
+  .series-progress-track{display:none}
+  .back-button{align-self:flex-start}
+  .track-btn{flex:1 1 30%;min-width:0;padding:8px 6px}
+  html.is-embedded .topbar{height:44px}
+}
+
+/* follow-up spacing fixes */
+@media (max-width:760px){
+  .hub-panel>.back-button{margin-top:0}
+  .lesson-objective{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+}
+/* keep lesson objective readable (no line-clamp clipping) */
+@media (max-width:760px){
+  .lesson-objective{display:block;-webkit-line-clamp:unset;overflow:visible}
+}
+/* balance: keep the scene art clearly larger than before while bringing choices earlier */
+@media (max-width:760px){
+  .scene-art-image,.scene-art-wrap canvas{aspect-ratio:16/10}
+}
+@media (max-width:380px){
+  .grade-card-action{display:none}
+  .grade-card-button{grid-template-areas:"icon label label" "icon title title" "icon meta meta"}
+  .grade-meta{white-space:nowrap}
+}

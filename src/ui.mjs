@@ -26,7 +26,36 @@ const moduleGrid = $('#moduleGrid');
 const lessonGrid = $('#lessonGrid');
 const choiceGrid = $('#choiceGrid');
 
-let curriculum = createCurriculumState();
+const PROGRESS_STORAGE_KEY = 'be-gau-an-toan:v1';
+
+function loadCompletedLessons() {
+  try {
+    const raw = window.localStorage.getItem(PROGRESS_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed?.completedLessonIds)) return [];
+    const valid = parsed.completedLessonIds.filter(
+      (id) => typeof id === 'string' && Boolean(findLesson(id)),
+    );
+    return [...new Set(valid)].slice(0, 100);
+  } catch {
+    return [];
+  }
+}
+
+function saveCompletedLessons() {
+  try {
+    window.localStorage.setItem(
+      PROGRESS_STORAGE_KEY,
+      JSON.stringify({ completedLessonIds: curriculum.completedLessonIds }),
+    );
+  } catch { /* trình duyệt chặn lưu trữ: vẫn học trong phiên hiện tại */ }
+}
+
+let curriculum = {
+  ...createCurriculumState(),
+  completedLessonIds: loadCompletedLessons(),
+};
 let activeModule = null;
 let activeLesson = null;
 let game = null;
@@ -234,6 +263,7 @@ function returnToModules() {
 
 function completeLessonFlow() {
   curriculum = completeLesson({ ...curriculum, currentGame: game });
+  saveCompletedLessons();
   renderProgress();
   const progress = getCurriculumProgress(curriculum);
   const lessonNumber = activeModule.lessons.findIndex((lesson) => lesson.id === activeLesson.id) + 1;
